@@ -38,7 +38,8 @@ class ProductVariantResource extends Resource
             Field::make('min_quantity')->type(Schema::integer())->describe('Smallest quantity that can be added to a cart.'),
             Field::make('quantity_increment')->type(Schema::integer())->describe('Step between allowed quantities.'),
             Field::make('shippable')->describe('Whether the variant needs shipping.'),
-            Field::make('selling_policy')->describe('How the variant sells relative to its stock.'),
+            Field::make('continue_selling')->describe('Whether the variant keeps selling once its stock runs out.'),
+            Field::make('sell_against_incoming')->describe('Whether stock on its way counts as stock to sell.'),
             Field::make('stock', fn (ProductVariant $variant) => (int) $variant->stock_available)
                 ->type(Schema::integer())->describe('Units available to sell.'),
             Field::make('purchasable', fn (ProductVariant $variant) => $variant->isPurchasable())

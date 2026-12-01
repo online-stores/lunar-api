@@ -107,7 +107,7 @@ test('an unknown or hidden purchasable fails validation with a pointer', functio
 test('a line the cart rejects is a 422 with the cart messages', function (): void {
     $product = $this->visibleProduct($this->store);
     $variant = $this->pricedVariant($product, $this->store['currency'], 1999, [
-        'selling_policy' => 'in_stock',
+        'continue_selling' => false,
         'stock_on_hand' => 1,
         'stock_available' => 1,
     ]);

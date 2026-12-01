@@ -2,7 +2,7 @@
 
 use Illuminate\Validation\Rule;
 use Lunar\Api\OpenApi\RulesToSchema;
-use Lunar\Core\Enums\SellingPolicy;
+use Lunar\Core\Enums\PaymentTerms;
 
 test('types, formats, nullability and required come from the rules', function (): void {
     $schema = RulesToSchema::convert([
@@ -34,7 +34,7 @@ test('arrays, nested objects and enums map to their JSON Schema shapes', functio
     $schema = RulesToSchema::convert([
         'abilities' => ['required', 'array', 'min:1'],
         'abilities.*' => ['string', Rule::in(['catalog:read', 'sales:read'])],
-        'policy' => [Rule::enum(SellingPolicy::class)],
+        'policy' => [Rule::enum(PaymentTerms::class)],
         'status' => ['in:draft,published'],
         'address' => ['array'],
         'address.line_one' => ['required', 'string'],
@@ -48,7 +48,7 @@ test('arrays, nested objects and enums map to their JSON Schema shapes', functio
         'items' => ['type' => 'string', 'enum' => ['catalog:read', 'sales:read'], 'description' => 'A permission handle.'],
         'minItems' => 1,
     ]);
-    expect($schema['properties']['policy'])->toBe(['type' => 'string', 'enum' => ['always', 'in_stock', 'in_stock_or_on_backorder']]);
+    expect($schema['properties']['policy'])->toBe(['type' => 'string', 'enum' => ['checkout', 'on-account', 'on-pickup', 'on-delivery']]);
     expect($schema['properties']['status'])->toBe(['type' => 'string', 'enum' => ['draft', 'published']]);
     expect($schema['properties']['address'])->toBe([
         'type' => 'object',

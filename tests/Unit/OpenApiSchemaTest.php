@@ -2,7 +2,7 @@
 
 use Lunar\Api\OpenApi\Schema;
 use Lunar\Api\Storefront\Resources\V1\BrandResource;
-use Lunar\Core\Enums\SellingPolicy;
+use Lunar\Core\Enums\PaymentTerms;
 
 test('scalar schemas emit their JSON Schema type', function (): void {
     expect(Schema::string()->toArray())->toBe(['type' => 'string']);
@@ -15,9 +15,9 @@ test('scalar schemas emit their JSON Schema type', function (): void {
 });
 
 test('enums come from an enum class or literal values', function (): void {
-    expect(Schema::enum(SellingPolicy::class)->toArray())->toBe([
+    expect(Schema::enum(PaymentTerms::class)->toArray())->toBe([
         'type' => 'string',
-        'enum' => ['always', 'in_stock', 'in_stock_or_on_backorder'],
+        'enum' => ['checkout', 'on-account', 'on-pickup', 'on-delivery'],
     ]);
     expect(Schema::enum(['draft', 'published'])->toArray())->toBe(['type' => 'string', 'enum' => ['draft', 'published']]);
     expect(Schema::enum([1, 2, 3])->toArray())->toBe(['type' => 'integer', 'enum' => [1, 2, 3]]);

@@ -126,7 +126,7 @@ test('the storefront document describes its resources, operations and grammar', 
     expect($product['required'])->toContain('id', 'type', 'name', 'created_at')->not->toContain('slug', 'price', 'brand', 'variants');
     expect($product['properties']['type']['const'])->toBe('products');
 
-    expect($document['components']['schemas']['Variant']['properties']['selling_policy']['enum'])->toContain('always', 'in_stock');
+    expect($document['components']['schemas']['Variant']['properties']['continue_selling'])->toBe(['type' => 'boolean', 'description' => 'Whether the variant keeps selling once its stock runs out.']);
     expect($document['components']['schemas']['Cart']['properties']['lines'])->toMatchArray(['type' => 'array', 'items' => ['$ref' => '#/components/schemas/CartLine']]);
     expect($document['components']['schemas'])->toHaveKeys(['Money', 'Error', 'ErrorResponse', 'PaginationMeta', 'Links', 'CollectionGroup', 'ProductOptionValue', 'Customer']);
     expect($document['components']['schemas'])->not->toHaveKey('TranslationMap');

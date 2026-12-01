@@ -19,7 +19,7 @@ uses(TestCase::class);
 test('attribute types come from casts and dates without touching the database', function (): void {
     expect(TypeInference::attribute(ProductVariant::class, 'enabled')->toArray())->toBe(['type' => 'boolean']);
     expect(TypeInference::attribute(ProductVariant::class, 'stock_on_hand')->toArray())->toBe(['type' => 'integer']);
-    expect(TypeInference::attribute(ProductVariant::class, 'selling_policy')->toArray()['enum'])->toContain('always', 'in_stock');
+    expect(TypeInference::attribute(ProductVariant::class, 'continue_selling')->toArray())->toBe(['type' => 'boolean']);
     expect(TypeInference::attribute(ProductVariant::class, 'sku')->toArray())->toBe(['type' => 'string']);
     expect(TypeInference::attribute(ProductVariant::class, 'created_at')->toArray())->toBe(['type' => 'string', 'format' => 'date-time']);
     expect(TypeInference::attribute(Cart::class, 'completed_at')->toArray())->toBe(['type' => 'string', 'format' => 'date-time']);
